@@ -7,6 +7,7 @@
  * Second generation Seeds of Diversity store app
  */
 
+include_once("store2_adoption.php");
 include_once(SEEDLIB."basket/store2_basket.php");
 include_once(SEEDLIB."sl/sldb.php");
 include_once(SEEDCORE."SEEDCoreFormSession.php");
@@ -14,9 +15,9 @@ include_once(SEEDCORE."SEEDLocal.php");
 
 class Store2App
 {
-    private $oApp, $raConfig;
+    public $oApp, $oForm, $oL, $oBasket;    // used by per-page classes
+    private $raConfig;
     private $p = [];    // dynamically filled because contains $this
-    private $oForm, $oL, $oBasket;
     private $formAction;    // action='' for forms, necessary when embedding in Wordpress
 
     function __construct( SEEDAppConsole $oApp, array $raConfig )
@@ -183,178 +184,12 @@ class Store2App
         return($s);
     }
 
-    private function myNumber($n) { return($n ? $n : ""); }
+    public function myNumber($n) { return($n ? $n : ""); }
 
     private function page0_SLAdopt()
     {
-        $s = "";
-
-        $sPriorityList = "<h4>Our Current Priority Varieties</h4>";
-        $raPriorityOpts = ['-- Choose a Priority Variety --'=>0];
-        foreach( $this->page0_SLAdopt_priorities() as $raP ) {
-            $sPriorityList .= "<p style='font-weight:bold'>{$raP['name']}</p><p style='padding-left:2em'>{$raP['desc']}</p>";
-            $raPriorityOpts[$raP['name']] = $raP['kPcv'];
-        }
-
-
-        $fAmount = floatval($this->oForm->Value('slAdopt_amount'));
-        $raAdopt = array( 50, 100, 150, 200, 250 );
-        $bAdoptX = !in_array($fAmount, $raAdopt);     // using the type-your-own-number box
-
-        $s .= "<div class='container-fluid'><div class='row'>
-               <div class='col-md-8'>
-                   <p>Can you help Seeds of Diversity&rsquo;s Canadian Seed Library reach a major milestone in seed conservation?</p>
-                   <div style='margin:2em 0 2em 5em'>
-                       <p style='font-size: large; font-weight: bold;'>
-                           673 varieties fully adopted<br />
-                           75 varieties partly adopted</p>
-                       <p style='font-size: large; font-weight: bold; padding-left: 5em;'>Help us get to 1000 varieties!</p>
-                   </div>
-                   <p>Thanks to donations raised over the past two decades, we&rsquo;ve been able to securely and permanently
-                      preserve hundreds of rare seed varieties in our Seed Library collection.
-                      That&rsquo;s a lot, but it&rsquo;s really just a start because there are so many more. We&rsquo;re actively collecting
-                      thousands more seed varieties, and we want to make sure they&rsquo;ll be secure too.
-                   </p>
-
-                   <p><strong>How does it work?&nbsp;</strong></p>
-                   <p>Every variety that is &ldquo;adopted&rdquo; by donations is permanently preserved in our seed
-                      collection, so generations of gardeners can keep growing and enjoying them. Adoption donations are permanent because they&rsquo;re kept in our
-                      Seed Library Fund for the future, and that fund pays for the ongoing costs of our seed preservation work. <a
-                          href='https://seeds.ca/diversity/seed-library/' target='_blank'>Find out more about our Seed Library collection</a></p>
-                   <br />
-
-                   <p><strong>You can donate any amount to adopt a variety</strong></p>
-                   <p>A full adoption of $250 preserves a variety forever in our Seed Library. Partial adoptions of $50, $100, or
-                      more, are also very effective, because they add up together to save more heritage seed varieties.</p>
-                   <p>Every seed adoption is a fully tax-receiptable charitable donation.&nbsp;</p>
-                   <p>&nbsp;</p>
-                   <p><strong>Give a gift that lasts forever!</strong></p>
-                   <p>Cards &amp; certificates are available for gift adoptions. Let us know how we can brighten another gardener's holidays!</p>
-                   <p>A full adoption of $250 will preserve a seed variety for all time. You can also make a partial adoption of any amount. Donations of $50 or more
-                      will be permanently recognized in the Seed Library, and the full amount of every adoption is a tax-receiptable charitable donation.</p>
-               </div>
-               <div class='col-md-4'>
-                   <img style='max-width:80%' src='https://seeds.ca/d?n=www/home/adopt-a-seed01-logo.png'/>
-                   <div style='max-width:80%; background-color:#f8f8f8;border:1px solid #aaa;padding:1em 1em; margin-top:1em;text-align:center'>
-                       <p>Seeds of Diversity's Canadian Seed Library is a collection of more than 3000 varieties of rare and endangered food plants,
-                          backing up the work of our seed savers and Canadian heritage seed suppliers.</p>
-
-                       <p><strong>This year, your donation can go twice as far! <br />A generous donor will match our next 100 adoption donations, building even greater
-                          long-term support for our Seed Library collection.</strong></p>
-                   </div>
-               </div>
-               </div>";
-
-        $s .=
-             "<div class='row' style='margin-top:1em'>
-               <div class='col-md-8'>
-
-               <table class='mbro_ctrl'>
-               <tr><td colspan='2'><hr/></td></tr>
-               <tr>
-               <td style='vertical-align: top'>{$this->oL->S('Choose a variety to adopt')}</td>
-               <td style='padding-left:15px'>
-                   {$this->oForm->Radio('slcvchoose','as_needed','',['checked'=>true])} {$this->oL->S('as needed')}<br/>
-                   {$this->oForm->Radio('slcvchoose','priority','')} {$this->oForm->Select('slAdopt_kPcv', $raPriorityOpts)}<br/>
-                   {$this->oForm->Radio('slcvchoose','','')} {$this->oForm->Text('slAdopt_cv',"",array("size"=>15))}  Enter your favourite variety - <a href='https://seeds.ca/diversity/seed-library/list' target='_blank'>See All Our Varieties Here</a>
-               </td></tr>
-
-               <tr><td colspan='2'><hr/></td></tr>
-
-               <tr>
-               <td style='vertical-align: top;padding-bottom:1em'>{$this->oL->S("Full adoption")}</td>
-               <td style='padding-left:15px'>{$this->oForm->Radio("slAdopt_amount", 250, '')} {$this->oL->Dollar(250)}</td>
-               </tr>"
-/*
-               <tr>
-               <td>{$this->oL->S("Partial adoption")}</td><td>";
-
-        $s .= "<table border='0' cellspacing='0' cellpadding='10'><tr>";
-        foreach( $raAdopt as $d ) {
-            if( $d == 250 ) continue;
-            $s .= "<td style='padding-left:15px;'>".$this->oForm->Radio("slAdopt_amount",$d,'').$this->oL->Dollar($d)."</td>";
-        }
-        $s .= "<td style='padding-left:15px'><input type='radio' name='".$this->oForm->Name('slAdopt_amount')."' value='X'".($bAdoptX ? " checked" : "")."/>"
-             ."<INPUT type='text' size='8' name='".$this->oForm->Name('slAdopt_amountX')."' value='".($bAdoptX ? $this->myNumber($this->oForm->ValueEnt('slAdopt_amountX')) : "")."'/></td>"
-             ."</tr></table>"
-             ."</td></tr>
-*/
-
-             ."<tr><td style='vertical-align: top'>{$this->oL->S("Partial adoption")}</td>
-                   <td style='padding-left:15px'>"
-                   .SEEDCore_ArrayExpandSeries( $raAdopt,
-                                                function($k,$d) { return($d<>250 ? "{$this->oForm->Radio('slAdopt_amount',$d,'')}&nbsp;{$this->oL->Dollar($d)}<br/>" : "" ); }
-                                              )
-."
-               <input type='radio' name='{$this->oForm->Name('slAdopt_amount')}' value=''".($bAdoptX ? " checked" : "")."/>&nbsp;
-               <input type='text' size='8' name='{$this->oForm->Name('slAdopt_amountX')}' value='".($bAdoptX ? $this->myNumber($fAmount) : "")."'/>
-               </td></tr>
-
-               <tr><td colspan='2'><hr/></td></tr>
-
-               <tr>
-               <td style='vertical-align: top'>{$this->oL->S('Adopt in the name of')}</td>
-               <td style='padding-left:15px'>"
-             .$this->oForm->Radio('slnamechoose',0,'',['checked'=>true])." ".$this->oL->S('my name')."<br/>"
-             .$this->oForm->Radio('slnamechoose',1,'')." ".$this->oL->S('anonymous')."<br/>"
-             .$this->oForm->Radio('slnamechoose',2,'')." ".$this->oL->S('as a gift to')." ".$this->oForm->Text('slAdopt_giftname',"",array("size"=>25))
-             //."<div class='mbro_infobox'>Gift donors will be sent a card in the recipient's name, describing the adopted variety. Please make your donation by Dec 14 for holiday delivery.</div>"
-             ."</td></tr></table>
-             <p>&nbsp;</p>
-             </div>
-
-             <div class='col-md-4'>
-                 <div style='border:1px solid #aaa;border-radius:5px;padding:1em'>
-                 {$sPriorityList}
-                 </div>
-             </div>
-             </div></div>";
-
-        return($s);
+        return( (new Store2App_Adoption($this))->DrawPage() );
     }
-
-    private function page0_SLAdopt_priorities()
-    {
-        $raPriorities = [];
-
-        $raP = [
-             376,   // Amish Salad
-             238,   // Burgess Stuffing
-            3369,   // Dwarf Japanese
-            3046,   // Federle
-             743,   // Gallo Plum
-            3400,   // German Yellow Cherry
-            1034,   // Gregori
-            3486,   // Hilda
-            3256,   // Honey Drop
-            2281,   // Jitomate Bulito
-            1645,   // Manyel
-             788,   // Milka's Red Bulgarian
-            1600,   // Puck
-            2271,   // Punta Banda
-             347,   // Red Ruffles
-            2357,   // Rumi Banjan
-             263,   // Santa Cruz Kada
-            1094,   // Summer pea
-             375,   // Thai Pink Egg
-            1806,   // Tumbling Tom
-        ];
-
-        $oSLDB = new SLDBRosetta($this->oApp);
-        foreach( $raP as $kPcv ) {
-            // kluge if a priority variety is already in an order, don't show it
-            if( $this->oApp->kfdb->Query1("SELECT count(*) FROM {$this->oApp->DBName('seeds1')}.mbr_order_pending WHERE _status=0 AND sExtra LIKE '%slAdopt_kPcv={$kPcv}&%'") ) {
-                continue;
-            }
-
-            if( ($kfr = $oSLDB->GetKFR('PxS', $kPcv)) ) {
-                $raPriorities[] = ['kPcv'=>$kPcv, 'name'=>"{$kfr->Value('P_name')} {$kfr->Value('S_name_en')}", 'desc'=>$kfr->Value('packetLabel')];
-            }
-        }
-
-        return($raPriorities);
-    }
-
 
     private function page0_SE()
     {
