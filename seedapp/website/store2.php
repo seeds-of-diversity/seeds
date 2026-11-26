@@ -23,16 +23,6 @@ class Store2App
     {
         $this->oApp = $oApp;
         $this->raConfig = $raConfig;
-        $this->p = [
-            'donation' => ['fn'=>[$this,'page0_donation'], 'button'=>"Give Now", 'title'=>"Give a Charitable Donation", 'content'=>"<p>Please support our horticultural preservation and educational projects by making a tax-creditable donation.</p>"],
-            'sladopt'  => ['fn'=>[$this,'page0_SLAdopt'],  'button'=>"Give Now", 'title'=>"Adopt a Variety into the Canadian Seed Library", 'content'=>"<p>You can adopt a heritage seed variety into our Seed Library collection forever, with a donation!</p>"],
-//            'se'       => ['fn'=>[$this,'page0_SE'],       'button'=>"Join Now", 'title'=>"Join the Seed Exchange"],
-//            'cgo'      => ['fn'=>[$this,'page0_CGO'],      'button'=>"Join Now", 'title'=>"Join our Seed Grow-out Projects"],
-//            'garlic'   => ['fn'=>[$this,'page0_garlic'],   'button'=>"Buy Now",  'title'=>"Purchase Garlic Bulbils for Planting"],
-//            'book'     => ['fn'=>[$this,'page0_book'],     'button'=>"Buy Now",  'title'=>"Buy a Book"],
-//            'member'   => ['fn'=>[$this,'page0_member'],   'button'=>"Join Now", 'title'=>"Join our Membership"],
-//            'other'    => ['fn'=>[$this,'page0_other'],    'button'=>"More",     'title'=>"Special Orders"],
-        ];
         $this->oForm = new SEEDCoreFormSession($oApp->sess, 'store_basket', 'A');
         $this->oBasket = new Store2_Basket($oApp, $this->oForm);
 
@@ -40,7 +30,19 @@ class Store2App
                                     @$raConfig['lang'] ?: $this->oApp->lang,     // specify lang or use oApp's lang
                                     'store' );
 
-         $this->formAction = SEED_isLocal ? "" : "https://seeds.ca/store2";
+        $this->formAction = SEED_isLocal ? "" : "https://seeds.ca/store2";
+
+        // store pages
+        $this->p = [
+            'donation' => ['fn'=>[$this,'page0_donation'], 'button'=>"Give Now", 'title'=>"Give a Charitable Donation", 'content'=>"<p>Please support our horticultural preservation and educational projects by making a tax-creditable donation.</p>"],
+            'sladopt'  => ['fn'=>[$this,'page0_SLAdopt'],  'button'=>"Give Now", 'title'=>$this->oL->S("Adopt-a-Seed into the Canadian Seed Library"), 'content'=>"<p>You can adopt a heritage seed variety into our Seed Library collection forever, with a donation!</p>"],
+//            'se'       => ['fn'=>[$this,'page0_SE'],       'button'=>"Join Now", 'title'=>"Join the Seed Exchange"],
+//            'cgo'      => ['fn'=>[$this,'page0_CGO'],      'button'=>"Join Now", 'title'=>"Join our Seed Grow-out Projects"],
+//            'garlic'   => ['fn'=>[$this,'page0_garlic'],   'button'=>"Buy Now",  'title'=>"Purchase Garlic Bulbils for Planting"],
+//            'book'     => ['fn'=>[$this,'page0_book'],     'button'=>"Buy Now",  'title'=>"Buy a Book"],
+//            'member'   => ['fn'=>[$this,'page0_member'],   'button'=>"Join Now", 'title'=>"Join our Membership"],
+//            'other'    => ['fn'=>[$this,'page0_other'],    'button'=>"More",     'title'=>"Special Orders"],
+        ];
     }
 
     function DrawApp()
@@ -199,9 +201,53 @@ class Store2App
         $raAdopt = array( 50, 100, 150, 200, 250 );
         $bAdoptX = !in_array($fAmount, $raAdopt);     // using the type-your-own-number box
 
-        $s =  $this->oL->S("You can adopt etc")
-             ."<div class='container-fluid'><div class='row'>
-               <div class='col-md-6'>
+        $s .= "<div class='container-fluid'><div class='row'>
+               <div class='col-md-8'>
+                   <p>Can you help Seeds of Diversity&rsquo;s Canadian Seed Library reach a major milestone in seed conservation?</p>
+                   <div style='margin:2em 0 2em 5em'>
+                       <p style='font-size: large; font-weight: bold;'>
+                           673 varieties fully adopted<br />
+                           75 varieties partly adopted</p>
+                       <p style='font-size: large; font-weight: bold; padding-left: 5em;'>Help us get to 1000 varieties!</p>
+                   </div>
+                   <p>Thanks to donations raised over the past two decades, we&rsquo;ve been able to securely and permanently
+                      preserve hundreds of rare seed varieties in our Seed Library collection.
+                      That&rsquo;s a lot, but it&rsquo;s really just a start because there are so many more. We&rsquo;re actively collecting
+                      thousands more seed varieties, and we want to make sure they&rsquo;ll be secure too.
+                   </p>
+
+                   <p><strong>How does it work?&nbsp;</strong></p>
+                   <p>Every variety that is &ldquo;adopted&rdquo; by donations is permanently preserved in our seed
+                      collection, so generations of gardeners can keep growing and enjoying them. Adoption donations are permanent because they&rsquo;re kept in our
+                      Seed Library Fund for the future, and that fund pays for the ongoing costs of our seed preservation work. <a
+                          href='https://seeds.ca/diversity/seed-library/' target='_blank'>Find out more about our Seed Library collection</a></p>
+                   <br />
+
+                   <p><strong>You can donate any amount to adopt a variety</strong></p>
+                   <p>A full adoption of $250 preserves a variety forever in our Seed Library. Partial adoptions of $50, $100, or
+                      more, are also very effective, because they add up together to save more heritage seed varieties.</p>
+                   <p>Every seed adoption is a fully tax-receiptable charitable donation.&nbsp;</p>
+                   <p>&nbsp;</p>
+                   <p><strong>Give a gift that lasts forever!</strong></p>
+                   <p>Cards &amp; certificates are available for gift adoptions. Let us know how we can brighten another gardener's holidays!</p>
+                   <p>A full adoption of $250 will preserve a seed variety for all time. You can also make a partial adoption of any amount. Donations of $50 or more
+                      will be permanently recognized in the Seed Library, and the full amount of every adoption is a tax-receiptable charitable donation.</p>
+               </div>
+               <div class='col-md-4'>
+                   <img style='max-width:80%' src='https://seeds.ca/d?n=www/home/adopt-a-seed01-logo.png'/>
+                   <div style='max-width:80%; background-color:#f8f8f8;border:1px solid #aaa;padding:1em 1em; margin-top:1em;text-align:center'>
+                       <p>Seeds of Diversity's Canadian Seed Library is a collection of more than 3000 varieties of rare and endangered food plants,
+                          backing up the work of our seed savers and Canadian heritage seed suppliers.</p>
+
+                       <p><strong>This year, your donation can go twice as far! <br />A generous donor will match our next 100 adoption donations, building even greater
+                          long-term support for our Seed Library collection.</strong></p>
+                   </div>
+               </div>
+               </div>";
+
+        $s .=
+             "<div class='row' style='margin-top:1em'>
+               <div class='col-md-8'>
 
                <table class='mbro_ctrl'>
                <tr><td colspan='2'><hr/></td></tr>
@@ -257,7 +303,7 @@ class Store2App
              <p>&nbsp;</p>
              </div>
 
-             <div class='col-md-6'>
+             <div class='col-md-4'>
                  <div style='border:1px solid #aaa;border-radius:5px;padding:1em'>
                  {$sPriorityList}
                  </div>
@@ -715,6 +761,49 @@ include_once(SEEDAPP."basket/sodBasketFulfil.php");
                           "FR" => "Paiement s&ucirc;r via PayPal" ),
 
 
+            /* Adoptions
+             */
+            "Adopt-a-Seed into the Canadian Seed Library"
+                => ['EN' => "Adopt-a-Seed into the Canadian Seed Library",
+                    'FR' => "Adoptez une vari&eacute;t&eacute; &agrave; la Biblioth&egrave;que canadienne des semences"],
+            "You can adopt etc"
+                => ['EN' => "<p>Seeds of Diversity's Canadian Seed Library is a collection of more than 3000 varieties of rare and endangered food plants,
+                                backing up the work of our seed savers and Canadian heritage seed suppliers.</p>
+                             <p>You can adopt a heritage seed variety into our Seed Library collection forever, with a donation!</p>
+                             <p>A full adoption of $250 will preserve a seed variety for all time. You can also make a partial adoption of any amount. Donations of $50 or more
+                                will be permanently recognized in the Seed Library, and the full amount of every adoption is a tax-receiptable charitable donation.</p>",
+/* TODO */                "FR" => "<P>Vous pouvez adopter une vari&eacute;t&eacute; dans notre Biblioth&egrave;que des semences, en permanence.</P>"
+                                 ."<P>Chaque don de 250$ nous permet de rendre une vari&eacute;t&eacute; disponible pour les jardiniers pour toujours. "
+                                 ."Vous pouvez aussi partager une adoption partielle. Tous les dons au montant de 50$ ou de plus seront identifi&eacute;es "
+                                 ."pour toujours dans la Biblioth&egrave;que des semences, et le montant total de chaque adoption est un don charitable "
+                                 ."pour lequel le donneur recevra un re&ccedil;u.</P>"],
+            "Full adoption"
+                => array( "EN" => "Full adoption",
+                          "FR" => "Adoption compl&egrave;ve" ),
+            "Partial adoption"
+                => array( "EN" => "Partial adoption",
+                          "FR" => "Adoption partielle" ),
+            "as needed"
+                => array( "EN" => "as needed",
+                          "FR" => "selon les besoins" ),
+            "my name"
+                => array( "EN" => "my name",
+                          "FR" => "en mon nom" ),
+            "anonymous"
+                => array( "EN" => "anonymous",
+                          "FR" => "de fa&ccedil;on anonyme" ),
+            "as a gift to"
+                => array( "EN" => "as a gift to",
+                          "FR" => "en cadeau &agrave;" ),
+            "Adopt in the name of"
+                => array( "EN" => "Adopt in the name of",
+                          "FR" => "Adoptez" ),
+            "Choose a variety to adopt"
+                => array( "EN" => "Choose a variety to adopt",
+                          "FR" => "Choisissez une vari&eacute;t&eacute; pour adopter" ),
+
+
+
         ]] ];
 
         $sSiteImg = /* $this->bDrupal ? ("https://seeds.ca/i/img/") : */ SITEIMG;
@@ -962,45 +1051,6 @@ $sGarlicVarieties =
                           "FR" => "$15 &nbsp;&nbsp;Envoyez 5 &eacute;chantillons diff&eacute;rentes des bulbilles d'ails" ),
 
 
-
-            "Adopt a Variety into the Canadian Seed Library"
-                => array( "EN" => "Adopt a Variety into the Canadian Seed Library",
-                          "FR" => "Adoptez une vari&eacute;t&eacute; &agrave; la Biblioth&egrave;que canadienne des semences" ),
-            "You can adopt etc"
-                => ['EN' => "<p>Seeds of Diversity's Canadian Seed Library is a collection of more than 3000 varieties of rare and endangered food plants,
-                                backing up the work of our seed savers and Canadian heritage seed suppliers.</p>
-                             <p>You can adopt a heritage seed variety into our Seed Library collection forever, with a donation!</p>
-                             <p>A full adoption of $250 will preserve a seed variety for all time. You can also make a partial adoption of any amount. Donations of $50 or more
-                                will be permanently recognized in the Seed Library, and the full amount of every adoption is a tax-receiptable charitable donation.</p>",
-/* TODO */                "FR" => "<P>Vous pouvez adopter une vari&eacute;t&eacute; dans notre Biblioth&egrave;que des semences, en permanence.</P>"
-                                 ."<P>Chaque don de 250$ nous permet de rendre une vari&eacute;t&eacute; disponible pour les jardiniers pour toujours. "
-                                 ."Vous pouvez aussi partager une adoption partielle. Tous les dons au montant de 50$ ou de plus seront identifi&eacute;es "
-                                 ."pour toujours dans la Biblioth&egrave;que des semences, et le montant total de chaque adoption est un don charitable "
-                                 ."pour lequel le donneur recevra un re&ccedil;u.</P>"],
-            "Full adoption"
-                => array( "EN" => "Full adoption",
-                          "FR" => "Adoption compl&egrave;ve" ),
-            "Partial adoption"
-                => array( "EN" => "Partial adoption",
-                          "FR" => "Adoption partielle" ),
-            "as needed"
-                => array( "EN" => "as needed",
-                          "FR" => "selon les besoins" ),
-            "my name"
-                => array( "EN" => "my name",
-                          "FR" => "en mon nom" ),
-            "anonymous"
-                => array( "EN" => "anonymous",
-                          "FR" => "de fa&ccedil;on anonyme" ),
-            "as a gift to"
-                => array( "EN" => "as a gift to",
-                          "FR" => "en cadeau &agrave;" ),
-            "Adopt in the name of"
-                => array( "EN" => "Adopt in the name of",
-                          "FR" => "Adoptez" ),
-            "Choose a variety to adopt"
-                => array( "EN" => "Choose a variety to adopt",
-                          "FR" => "Choisissez une vari&eacute;t&eacute; pour adopter" ),
             "Please note what mbr fee covers"
                 => array( "EN" => "Please note that your membership fee only covers the cost of publications that you receive. "
                          ."If you would like to contribute to Seeds of Diversity's projects and administrative expenses, "
