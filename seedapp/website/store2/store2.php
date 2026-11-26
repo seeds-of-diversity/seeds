@@ -83,11 +83,19 @@ class Store2App
                        <div class='store2_sect_major_body'>
                            <form action='{$this->formAction}' method='post'>
                            {$this->p[$sSection]['fn']($sSection)}
-                           <div style='padding-top:2em'><input type='submit' name='p_add' value='Continue'/></div>
+                           [[CONTINUE-DEFAULT]]
                            <input type='hidden' name='p_add_section' value='$sSection'/>
                            </form>
                        </div>
                    </div>";
+
+            // Put the Continue button where the page wants it, or in the default location if not specified
+            $sBtn = "<div style='padding-top:2em'><input type='submit' name='p_add' value='Continue'/></div>";
+            if( SEEDCore_Contains($s, "[[CONTINUE]]") ) {
+                $s = str_replace(["[[CONTINUE]]", "[[CONTINUE-DEFAULT]]"], [$sBtn,""], $s);
+            } else {
+                $s = str_replace("[[CONTINUE-DEFAULT]]", $sBtn, $s);
+            }
         } else {
             /* Show the main page
              */

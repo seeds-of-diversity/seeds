@@ -161,6 +161,7 @@ class Store2App_Adoption
                </tr>
                </table>
              <p>&nbsp;</p>
+             [[CONTINUE]]
              </div>
 
              <div class='col-md-4'>
