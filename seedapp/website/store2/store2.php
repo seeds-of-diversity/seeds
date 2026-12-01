@@ -474,7 +474,7 @@ include_once(SEEDAPP."basket/sodBasketFulfil.php");
         $raPP['city']                  = $this->oForm->Value('mail_city');
         $raPP['state']                 = $this->oForm->Value('mail_prov');
         $raPP['zip']                   = $this->oForm->Value('mail_postcode');
-        $raPP['country']               = ($this->oForm->Value('mail_country')=='Canada' ? "CA" : "US");
+        $raPP['country']               = "CA"; // ($this->oForm->Value('mail_country')=='Canada' ? "CA" : "US");
 
         $raPP['lc'] = $raPP['country'] == 'US' ? 'en_US'
                                                : ($this->oL->GetLang()=='FR' ? 'fr_CA' : 'en_CA');
@@ -582,8 +582,8 @@ include_once(SEEDAPP."basket/sodBasketFulfil.php");
             "Pay by cheque"               => ['EN' => "[[]]", "FR" => "Payer par ch&egrave;que"],
 
             "etransfer_instructions"
-                => ["EN" => "<p style='margin-left:1em'>Send your e-transfer to mail@seeds.ca and please mention the order number <strong>[[kOrder]]</strong>. No security question is needed.</p>",
-                    "FR" => "<p style='margin-left:1em'>L'envoyez &agrave; mail@seeds.ca et notez le nombre de l'ordre <strong>[[kOrder]]</strong>. Aucune question de s&eacute;curit&eacute; n'est n&eacute;cessaire.</p>"],
+                => ["EN" => "<p style='margin-left:1em'>Send your e-transfer to <strong>mail@seeds.ca</strong> and please mention the order number <strong>[[kOrder]]</strong>. No security question is needed.</p>",
+                    "FR" => "<p style='margin-left:1em'>L'envoyez &agrave; <strong>mail@seeds.ca</strong> et notez le nombre de l'ordre <strong>[[kOrder]]</strong>. Aucune question de s&eacute;curit&eacute; n'est n&eacute;cessaire.</p>"],
 
             "cheque_instructions"
                 => ["EN" => "<p style='margin-left:1em'>Please print this summary page and mail it with a cheque or money order payable to <b>Seeds of Diversity Canada</b>.</p>
