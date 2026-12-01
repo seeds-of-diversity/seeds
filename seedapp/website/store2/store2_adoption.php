@@ -30,7 +30,7 @@ class Store2App_Adoption
                    <p>Can you help Seeds of Diversity&rsquo;s Canadian Seed Library reach a major milestone in seed conservation?</p>
                    <div style='margin:2em 0 2em 5em'>
                        <p style='font-size: large; font-weight: bold;'>
-                           673 varieties fully adopted<br />
+                           675 varieties fully adopted<br />
                            75 varieties partly adopted</p>
                        <p style='font-size: large; font-weight: bold; padding-left: 5em;'>Help us get to 1000 varieties!</p>
                    </div>
@@ -51,7 +51,8 @@ class Store2App_Adoption
                    <p><strong>You can donate any amount to adopt a variety</strong></p>
                    <p>A full adoption of $250 will preserve a seed variety for all time. You can also make a partial adoption of any amount. Donations of $50 or more
                       will be permanently recognized in the Seed Library, and the full amount of every adoption is a tax-receiptable charitable donation.</p>
-                   <p>&nbsp;</p>
+                   <br />
+
                    <p><strong>Give a gift that lasts forever!</strong></p>
                    <p>Cards &amp; certificates are available for gift adoptions. Let us know how we can brighten another gardener's holidays!</p>
                </div>

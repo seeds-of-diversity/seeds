@@ -451,7 +451,7 @@ include_once(SEEDAPP."basket/sodBasketFulfil.php");
 
         /* PAGES - these can also be set as an option in the PayPal account, but we want to propagate parms and use different checkoutApp urls
          */
-        $raPP['notify_url']            = 'https://www.seeds.ca/l/mbr/mbr_PPipn.php'; // Instant Payment Notification
+        $raPP['notify_url']            = SEED_isLocal ? "" : "https://www.seeds.ca/l/mbr/mbr_PPipn.php"; // Instant Payment Notification
 // TODO: assemble the full url for PHP_SELF with the PHPSESSID propagated.  cancel_return should somehow cause mbrocst=MBROC_ST_CANCEL
         $raPP['return']                = $this->oL->GetLang() == 'EN' ? "https://www.seeds.ca/store" : "https://www.semences.ca/boutique";
         $raPP['cancel_return']         = $this->oL->GetLang() == 'EN' ? "https://www.seeds.ca/store" : "https://www.semences.ca/boutique";
@@ -475,6 +475,7 @@ include_once(SEEDAPP."basket/sodBasketFulfil.php");
         $raPP['state']                 = $this->oForm->Value('mail_prov');
         $raPP['zip']                   = $this->oForm->Value('mail_postcode');
         $raPP['country']               = "CA"; // ($this->oForm->Value('mail_country')=='Canada' ? "CA" : "US");
+        $raPP['email']                 = $this->oForm->Value('mail_email');
 
         $raPP['lc'] = $raPP['country'] == 'US' ? 'en_US'
                                                : ($this->oL->GetLang()=='FR' ? 'fr_CA' : 'en_CA');
@@ -491,12 +492,11 @@ include_once(SEEDAPP."basket/sodBasketFulfil.php");
         foreach( $raVars as $k => $v ) {
             $raPP[$k] = $v;
         }
-        $s = "\n<FORM id='store2_paypal_button_form' action='https://www.paypal.com/cgi-bin/webscr' method='post'>"
-            ."\n<INPUT type='image' src='https://www.paypal.com/en_US/i/btn/x-click-but6.gif' name='submit' alt='".$this->oL->S('secure_payment_paypal')."'>";
-        foreach( $raPP as $k => $v ) {
-            $s .= "\n<INPUT type='hidden' name='$k' value='".SEEDCore_HSC($v)."'/>";
-        }
-        $s .= "\n</FORM>";
+        $urlPaypal = SEED_isLocal ? "https://www.sandbox.paypal.com/cgi-bin/webscr" : "https://www.paypal.com/cgi-bin/webscr";
+        $s = "<form id='store2_paypal_button_form' action='{$urlPaypal}' method='post'>
+                  <input type='image' src='https://www.paypal.com/en_US/i/btn/x-click-but6.gif' name='submit' alt='{$this->oL->S('secure_payment_paypal')}'>"
+                 .SEEDCore_ArrayExpandSeries($raPP, "<input type='hidden' name='[[k]]' value='[[v]]'/>")    // HSC by default
+            ."</form>";
 
         return( $s );
     }
