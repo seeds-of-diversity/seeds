@@ -345,7 +345,7 @@ include_once(SEEDAPP."basket/sodBasketFulfil.php");
         } else {
             $kfrOrder = $oOrder->KfrelOrder()->CreateRecord();
             $kfrOrder->SetValue('eStatus', "NEW");
-            $kfrOrder->SetValue('country', "Canada");
+            $kfrOrder->SetValue('mail_country', "Canada");
             foreach( ["mail_firstname", "mail_lastname",
                       "mail_company",   "mail_addr",
                       "mail_city",      "mail_postcode",
