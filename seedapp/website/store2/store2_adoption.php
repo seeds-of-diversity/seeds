@@ -112,6 +112,19 @@ class Store2App_Adoption
                </tr>
 "
 /*
+Adopt a Seed into Seeds of Diversity's Canadian Seed Library!
+Seeds of Diversity's Canadian Seed Library is a collection of more than 3000 varieties of rare and endangered food plants, backing up the work of volunteer seed savers and Canadian heritage seed suppliers. We believe that even the rarest heritage seeds should be safe, and also available to everyone, so our Seed Library is more than a remote seed bank; it's a way to preserve and share the rich diversity and heritage of seeds that belong to all of us.
+
+Thanks to donations raised over the past two decades, we’ve been able to permanently preserve and freely share hundreds of rare seed varieties in our Seed Library collection. Varieties like the rare Fundy tomato, the beautiful Peacework pepper, historic Old Ukrainian dill, and heirlooms from Canada and around the world like the delicious Souter’s watermelon.
+
+That’s a lot, and we’re proud to be able to secure, preserve, and share so many precious, and delicious, heritage varieties. But it’s really just a start because there are so many more. We’re actively collecting thousands more seed varieties, and we want to make sure they’ll always be available for gardeners too.
+
+Every variety that is “adopted” by donations is permanently preserved in our seed collection, so generations of gardeners can keep growing and enjoying them. Adoption donations are permanent because they’re kept in our Seed Library Fund for the future, and that fund pays for the ongoing costs of our seed preservation work.
+
+You can find out more about our Seed Library, and our Adopt-a-Seed program at seeds.ca/adopt
+ */
+
+/*
                <tr><td colspan='2'><hr/></td></tr>
 
                <td style='vertical-align: top;padding-bottom:1em'>{$this->oStore->oL->S("Full adoption")}</td>
@@ -202,6 +215,12 @@ class Store2App_Adoption
             1094,   // Summer pea
              375,   // Thai Pink Egg
             1806,   // Tumbling Tom
+            1078,   // Norwegian Brown bean
+              47,   // Sanguine Ameliore
+            1817,   // Ganymede
+            1277,   // Brun d'Hiver
+            2468,   // Italienischer
+            3394,   // Charlie's Red Staker
         ];
 
         $oSLDB = new SLDBRosetta($this->oStore->oApp);
