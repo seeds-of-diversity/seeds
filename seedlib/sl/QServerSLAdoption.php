@@ -23,7 +23,8 @@ class QServerSLAdoption extends SEEDQ
 
         switch( strtolower($cmd) ) {
             // read the adoptions priority and reserved varieties google sheet, and update the names and adoption columns
-            case 'sladopt-readfromsheet':
+            // note cmd with no hyphen is publicly readable (necessary because the Store has to read this
+            case 'sladopt.readfromsheet':
                 $rQ = $this->readPriorityReservedSheet();
                 $rQ['bHandled'] = true;
                 break;

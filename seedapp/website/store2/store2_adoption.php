@@ -197,7 +197,7 @@ You can find out more about our Seed Library, and our Adopt-a-Seed program at se
         $raPriorities = [];
 
         // get the list of kPcv in the priorities tab of the Adoptions Priorities spreadsheet
-        $rQ = (new QServerSLAdoption($this->oStore->oApp))->Cmd('sladopt-readfromsheet', []);
+        $rQ = (new QServerSLAdoption($this->oStore->oApp))->Cmd('sladopt.readfromsheet', []);
         $raP = $rQ['bOk'] ? $rQ['raOut'] : [];
 
         // Add to priorities list if there is no order that references it, and fAdoption is 0
