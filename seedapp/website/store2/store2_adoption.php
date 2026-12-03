@@ -1,5 +1,7 @@
 <?php
 
+include_once(SEEDLIB."sl/QServerSLAdoption.php");
+
 class Store2App_Adoption
 {
     private $oStore;
@@ -194,6 +196,32 @@ You can find out more about our Seed Library, and our Adopt-a-Seed program at se
     {
         $raPriorities = [];
 
+        // get the list of kPcv in the priorities tab of the Adoptions Priorities spreadsheet
+        $rQ = (new QServerSLAdoption($this->oStore->oApp))->Cmd('sladopt-readfromsheet', []);
+        $raP = $rQ['bOk'] ? $rQ['raOut'] : [];
+
+        // Add to priorities list if there is no order that references it, and fAdoption is 0
+// should exclude cancelled orders, and only apply to recent orders
+        $oQRosetta = new QServerRosetta($this->oStore->oApp);
+        foreach( $raP as $kPcv ) {
+            $rQ = $oQRosetta->Cmd('rosetta-cultivarInfo', ['kPcv'=>$kPcv, 'mode'=>'all']);
+            if(!$rQ['bOk']) continue;
+
+            if($rQ['raOut']['fAdoption']) continue;
+
+            // kluge if a priority variety is already in an order, don't show it
+            if( $this->oStore->oApp->kfdb->Query1("SELECT count(*) FROM {$this->oStore->oApp->DBName('seeds1')}.mbr_order_pending WHERE _status=0 AND sExtra LIKE '%slAdopt_kPcv={$kPcv}&%'") ) {
+                continue;
+            }
+
+            $raPriorities[] = ['kPcv'=>$kPcv, 'name'=>"{$rQ['raOut']['PxS']['P_name']} {$rQ['raOut']['PxS']['S_name_en']}", 'desc'=>$rQ['raOut']['PxS']['P_packetLabel']];
+        }
+
+        return($raPriorities);
+    }
+
+
+/*
         $raP = [
              376,   // Amish Salad
              238,   // Burgess Stuffing
@@ -222,21 +250,6 @@ You can find out more about our Seed Library, and our Adopt-a-Seed program at se
             2468,   // Italienischer
             3394,   // Charlie's Red Staker
         ];
-
-        $oSLDB = new SLDBRosetta($this->oStore->oApp);
-        foreach( $raP as $kPcv ) {
-            // kluge if a priority variety is already in an order, don't show it
-            if( $this->oStore->oApp->kfdb->Query1("SELECT count(*) FROM {$this->oStore->oApp->DBName('seeds1')}.mbr_order_pending WHERE _status=0 AND sExtra LIKE '%slAdopt_kPcv={$kPcv}&%'") ) {
-                continue;
-            }
-
-            if( ($kfr = $oSLDB->GetKFR('PxS', $kPcv)) ) {
-                $raPriorities[] = ['kPcv'=>$kPcv, 'name'=>"{$kfr->Value('P_name')} {$kfr->Value('S_name_en')}", 'desc'=>$kfr->Value('packetLabel')];
-            }
-        }
-
-        return($raPriorities);
-    }
-
+*/
 
 }
