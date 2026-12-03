@@ -76,7 +76,13 @@ class Q
         }
         else
 
-        if( SEEDCore_StartsWith( $cmd, 'collection2' ) ) {
+        if( SEEDCore_StartsWith($cmd, 'sladopt') ) {
+            include_once(SEEDLIB."sl/QServerSLAdoption.php");
+            $rQ = (new QServerSLAdoption($this->oApp, $this->raConfig))->Cmd($cmd, $parms);
+        }
+        else
+
+        if( SEEDCore_StartsWith($cmd, 'collection2') ) {
             include_once( SEEDLIB."sl/QServerSLCollection.php" );
             $rQ = (new QServerCollection2($this->oApp, $this->raConfig))->Cmd( $cmd, $parms );
         }
