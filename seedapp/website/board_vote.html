@@ -10,6 +10,7 @@
         <p style='font-size:300%'>Thank you for voting!</p>
         </div>    
     {% else %}
+        <div style='border:1px solid #aaa;border-radius:10px;margin:0 3em;padding:1em 2em'>
         <p>As a member of Seeds of Diversity, you are entitled to vote for the board of directors.</p>
         <p>We have four open positions, so you can vote for up to <strong>four</strong> candidates.</p> 
         <div style='margin-left:3em'>
@@ -33,7 +34,8 @@
 	        <input type='submit' id='btnVote' name='btnVote' value='Vote'/>
 	        </form>
         </div>
-        <p style='font-size:75%'>Your vote is anonymous: Your choices will be recorded in aggregate, and we will record the fact that you voted. However we do not record who you specifically voted for.</p>
+        <p style='font-size:75%;margin-top:1em'>Your vote is anonymous: Your choices will be recorded in aggregate, and we will record the fact that you voted. However we do not record who you specifically voted for.</p>
+        </div>
     {% endif %}
 {% else %}
     <p><a href='https://seeds.ca/login'>Please login to vote.</a></p>

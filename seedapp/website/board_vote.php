@@ -47,9 +47,13 @@ class BoardVoteApp
 
     function DrawResults()
     {
-        $s = "<h4>You don't have to login to see this page right now, but if this were a real election this page would be hidden from public view</h4>
+        $nVotes = $this->oApp->kfdb->Query1("SELECT count(*) FROM SEEDMetaTable_StringBucket WHERE _status=0 AND ns='{$this->ns}' AND k LIKE 'bVoted%'");
+
+        $s = "<h3>This page will not be public in a real election</h3>
+              <p>You don't have to login to see this page right now, but if this were a real election this page would be hidden from public view</p>
               <p>&nbsp;</p>
-              <h2>Results</h2>
+              <h3>Results</h3>
+              <p>{$nVotes} members have voted so far</p>
               <table border='1'>";
         foreach(['bambam'=>"Bam-bam",'barney'=>"Barney",'betty'=>"Betty",'dino'=>"Dino",'fred'=>"Fred",'mrslate'=>"Mr. Slate",'pebbles'=>"Pebbles",'wilma'=>"Wilma"] as $k => $v ) {
             $n = intval($this->oBucket->GetStr($this->ns, "nVotes_{$k}"));
