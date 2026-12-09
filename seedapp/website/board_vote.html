@@ -1,6 +1,7 @@
 %% main_page
- <h4>This is the voting page for Seeds of Diversity's 2027 board of directors election.</h4><h4>Members may vote here until January 15, 2027, or at our online members' meeting on January 16, 2027. 
- The results will be available after that meeting.</h4>
+ <p>This is the voting page for Seeds of Diversity's 2027 board of directors election.</p>
+ <p>Members may vote here until January 15, 2027, or at our online members' meeting on January 16, 2027. 
+ The results will be available after that meeting.</p>
 <p>&nbsp;</p>
 {% if bLogin %}
     {% if bVoted %}
@@ -35,7 +36,7 @@
         <p style='font-size:75%'>Your vote is anonymous: Your choices will be recorded in aggregate, and we will record the fact that you voted. However we do not record who you specifically voted for.</p>
     {% endif %}
 {% else %}
-    <p>Please login to vote.</p>
+    <p><a href='https://seeds.ca/login'>Please login to vote.</a></p>
 {% endif %}
 
 <script>
