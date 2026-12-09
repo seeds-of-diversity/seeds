@@ -16,12 +16,29 @@ class Store2App_Adoption
         $s = "";
 
         $sPriorityList = "<h4>Our Current Priority Varieties</h4>";
+        $raList = [50=>'',100=>'',150=>'',200=>'',250=>''];
         $raPriorityOpts = ['-- Choose a Priority Variety --'=>0];
-        foreach( $this->adoption_priorities() as $raP ) {
-            $sPriorityList .= "<p style='font-weight:bold'>{$raP['name']}</p><p style='padding-left:2em'>{$raP['desc']}</p>";
-            $raPriorityOpts[$raP['name']] = $raP['kPcv'];
+        $raPrioritiesFromSheet = $this->adoption_priorities();
+        foreach([50,100,150,200,250] as $nNeeded) {
+            foreach($raPrioritiesFromSheet[$nNeeded] as $raP) {
+                $raList[$nNeeded] .= "<p style='font-weight:bold'>{$raP['name']}</p><p style='padding-left:2em'>{$raP['desc']}</p>";
+                $raPriorityOpts[$raP['name']] = $raP['kPcv'];
+            }
         }
-
+        foreach( $raList as $nNeeded => $raP ) {
+            if($raList[$nNeeded]) {
+                if( $nNeeded==250 )
+                    $sPriorityList .= "<div style=''>
+                                         <p style='font-weight:bold'>Not yet adopted: up to \${$nNeeded} needed</p>
+                                         <div style='margin-left:2em;margin-bottom:2em;padding-left:1em;border:1px solid #aaa;border-radius:5px'>{$raList[$nNeeded]}</div>
+                                       </div>";
+                else
+                    $sPriorityList .= "<div style=''>
+                                         <p style='font-weight:bold'>Partially adopted: up to \${$nNeeded} more needed</p>
+                                         <div style='margin-left:2em;margin-bottom:2em;padding-left:1em;border:1px solid #aaa;border-radius:5px'>{$raList[$nNeeded]}</div>
+                                       </div>";
+            }
+        }
 
         $fAmount = floatval($this->oStore->oForm->Value('slAdopt_amount'));
         $raAdopt = [250, 200, 150, 100, 50];
@@ -194,7 +211,7 @@ You can find out more about our Seed Library, and our Adopt-a-Seed program at se
 
     private function adoption_priorities()
     {
-        $raPriorities = [];
+        $raPriorities = [50=>[],100=>[],150=>[],200=>[],250=>[]];   // keys are the amounts needed
 
         // get the list of kPcv in the priorities tab of the Adoptions Priorities spreadsheet
         $rQ = (new QServerSLAdoption($this->oStore->oApp))->Cmd('sladopt.readfromsheet', []);
@@ -207,14 +224,26 @@ You can find out more about our Seed Library, and our Adopt-a-Seed program at se
             $rQ = $oQRosetta->Cmd('rosetta-cultivarInfo', ['kPcv'=>$kPcv, 'mode'=>'all']);
             if(!$rQ['bOk']) continue;
 
-            if($rQ['raOut']['fAdoption']) continue;
-
-            // kluge if a priority variety is already in an order, don't show it
-            if( $this->oStore->oApp->kfdb->Query1("SELECT count(*) FROM {$this->oStore->oApp->DBName('seeds1')}.mbr_order_pending WHERE _status=0 AND sExtra LIKE '%slAdopt_kPcv={$kPcv}&%'") ) {
+            // kluge if a priority variety is already in an order during the past week, don't show it
+            $dSince = date('Y-m-d', strtotime('-1 week'));
+            if( $this->oStore->oApp->kfdb->Query1("SELECT count(*) FROM {$this->oStore->oApp->DBName('seeds1')}.mbr_order_pending
+                                                   WHERE _status=0 AND sExtra LIKE '%slAdopt_kPcv={$kPcv}&%' AND _created>'$dSince'") ) {
                 continue;
             }
 
-            $raPriorities[] = ['kPcv'=>$kPcv, 'name'=>"{$rQ['raOut']['PxS']['P_name']} {$rQ['raOut']['PxS']['S_name_en']}", 'desc'=>$rQ['raOut']['PxS']['P_packetLabel']];
+            $raCV = ['kPcv'=>$kPcv, 'name'=>"{$rQ['raOut']['PxS']['P_name']} {$rQ['raOut']['PxS']['S_name_en']}", 'desc'=>$rQ['raOut']['PxS']['P_packetLabel']];
+
+            if($rQ['raOut']['fAdoption'] > 200.0)  continue;
+            else
+            if($rQ['raOut']['fAdoption'] > 150.0)  $raPriorities[50][]  = $raCV;
+            else
+            if($rQ['raOut']['fAdoption'] > 100.0)  $raPriorities[100][] = $raCV;
+            else
+            if($rQ['raOut']['fAdoption'] >  50.0)  $raPriorities[150][] = $raCV;
+            else
+            if($rQ['raOut']['fAdoption'] >   0.0)  $raPriorities[200][] = $raCV;
+            else
+            if($rQ['raOut']['fAdoption'] ==  0.0)  $raPriorities[250][] = $raCV;
         }
 
         return($raPriorities);
