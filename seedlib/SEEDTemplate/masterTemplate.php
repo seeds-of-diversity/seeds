@@ -185,6 +185,18 @@ class SoDMasterTemplate
                 $bHandled = true;
                 break;
 
+            case 'board-vote':
+                include_once(SEEDAPP."website/board_vote.php");
+                if( @$raTag['raParms']['2']=='results' ) {
+                    // show election results
+                    $s .= (new BoardVoteApp($this->oApp, ['lang'=>$lang]))->DrawResults();
+                } else {
+                    // show the voting app
+                    $s .= (new BoardVoteApp($this->oApp, ['lang'=>$lang]))->DrawApp();
+                }
+                $bHandled = true;
+                break;
+
             default:
                 $bHandled = false;
         }

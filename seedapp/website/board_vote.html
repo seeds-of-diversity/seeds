@@ -1,0 +1,52 @@
+%% main_page
+ <h4>This is the voting page for Seeds of Diversity's 2027 board of directors election.</h4><h4>Members may vote here until January 15, 2027, or at our online members' meeting on January 16, 2027. 
+ The results will be available after that meeting.</h4>
+<p>&nbsp;</p>
+{% if bLogin %}
+    {% if bVoted %}
+        <div style='text-align:center'>
+        <p style='font-size:200%'>Your vote has been recorded.</p>
+        <p style='font-size:300%'>Thank you for voting!</p>
+        </div>    
+    {% else %}
+        <p>As a member of Seeds of Diversity, you are entitled to vote for the board of directors.</p>
+        <p>We have four open positions, so you can vote for up to <strong>four</strong> candidates.</p> 
+        <div style='margin-left:3em'>
+            <form id='formVote' method='post'>
+	        <p style='margin-top:1em'><input type='checkbox' name='vote1[]' value='bambam'/>  <span style='font-size:120%'>Bam-bam</span></p>
+	        <p style='margin-left:1em'>Knows how to thresh the seeds from the chaff</p>
+	        <p style='margin-top:1em'><input type='checkbox' name='vote1[]' value='barney'/>  <span style='font-size:120%'>Barney</span></p>
+	        <p style='margin-left:1em'>Has worked hard since pre-history</p>
+            <p style='margin-top:1em'><input type='checkbox' name='vote1[]' value='betty'/>   <span style='font-size:120%'>Betty</span></p>
+            <p style='margin-left:1em'>Knows how to get the real work done</p>
+            <p style='margin-top:1em'><input type='checkbox' name='vote1[]' value='dino'/>    <span style='font-size:120%'>Dino</span></p>
+            <p style='margin-left:1em'>Never lets a pest get near the garden</p>
+            <p style='margin-top:1em'><input type='checkbox' name='vote1[]' value='fred'/>    <span style='font-size:120%'>Fred</span></p>
+	        <p style='margin-left:1em'>Manages to prevail despite all odds</p>
+	        <p style='margin-top:1em'><input type='checkbox' name='vote1[]' value='mrslate'/> <span style='font-size:120%'>Mr. Slate</span></p>
+	        <p style='margin-left:1em'>The boss man</p>
+	        <p style='margin-top:1em'><input type='checkbox' name='vote1[]' value='pebbles'/> <span style='font-size:120%'>Pebbles</span></p>
+            <p style='margin-left:1em'>Young but more capable than she may appear</p>
+            <p style='margin-top:1em'><input type='checkbox' name='vote1[]' value='wilma'/>   <span style='font-size:120%'>Wilma</span></p>
+	        <p style='margin-left:1em'>Knows how to handle even the stubbornest caveman</p>
+	        <input type='submit' id='btnVote' name='btnVote' value='Vote'/>
+	        </form>
+        </div>
+        <p style='font-size:75%'>Your vote is anonymous: Your choices will be recorded in aggregate, and we will record the fact that you voted. However we do not record who you specifically voted for.</p>
+    {% endif %}
+{% else %}
+    <p>Please login to vote.</p>
+{% endif %}
+
+<script>
+$(document).ready( function () {
+    $('#formVote input[type="checkbox"]').on('change', updateVoteButton);
+    updateVoteButton();
+});
+
+function updateVoteButton()
+{
+    let ra = $('#formVote input[type="checkbox"]:checked').map(function(){return($(this).val())}).toArray();
+    $('#btnVote').prop("disabled", !(ra.length >= 1 && ra.length <= 4));
+}
+</script>
