@@ -24,7 +24,7 @@ class BoardVoteApp
             if( SEEDInput_Str('btnVote') && ($raVote = @$_REQUEST['vote1']) && count($raVote)>0 && count($raVote)<=4 ) {
                 foreach($raVote as $candidate) {
                     $k_nVotes = "nVotes_{$candidate}";
-                    $n = intval($this->oBucket->GetStr($this->ns, $k_nVotes)); var_dump($k_nVotes, $n);
+                    $n = intval($this->oBucket->GetStr($this->ns, $k_nVotes));
                     $this->oBucket->PutStr($this->ns, $k_nVotes, $n + 1);
                 }
                 $this->oBucket->PutStr($this->ns, $k_bVoted, 1);
