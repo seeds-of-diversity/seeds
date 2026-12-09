@@ -13,7 +13,7 @@ class BoardVoteApp
 
     function DrawApp()
     {
-        SEEDPRG();
+        //SEEDPRG();
 
         $s = "";
         $bVoted = false;
