@@ -42,14 +42,15 @@
 {% endif %}
 
 <script>
-$(document).ready( function () {
-    $('#formVote input[type="checkbox"]').on('change', updateVoteButton);
+// Wordpress runs jQuery with noConflict() mode so $ doesn't work. There are many workarounds.
+jQuery(document).ready( function () {
+    jQuery('#formVote input[type="checkbox"]').on('change', updateVoteButton);
     updateVoteButton();
 });
 
 function updateVoteButton()
 {
-    let ra = $('#formVote input[type="checkbox"]:checked').map(function(){return($(this).val())}).toArray();
-    $('#btnVote').prop("disabled", !(ra.length >= 1 && ra.length <= 4));
+    let ra = jQuery('#formVote input[type="checkbox"]:checked').map(function(){return(jQuery(this).val())}).toArray();
+    jQuery('#btnVote').prop("disabled", !(ra.length >= 1 && ra.length <= 4));
 }
 </script>

@@ -20,8 +20,9 @@ class BoardVoteApp
 
         if( ($bLogin = $this->oApp->sess->IsLogin()) ) {
             $k_bVoted = "bVoted{$this->oApp->sess->GetUID()}";
+            $bVoted = $this->oBucket->GetStr($this->ns, $k_bVoted);
 
-            if( SEEDInput_Str('btnVote') && ($raVote = @$_REQUEST['vote1']) && count($raVote)>0 && count($raVote)<=4 ) {
+            if( !$bVoted && SEEDInput_Str('btnVote') && ($raVote = @$_REQUEST['vote1']) && count($raVote)>0 && count($raVote)<=4 ) {
                 foreach($raVote as $candidate) {
                     $k_nVotes = "nVotes_{$candidate}";
                     $n = intval($this->oBucket->GetStr($this->ns, $k_nVotes));
