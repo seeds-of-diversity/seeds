@@ -50,8 +50,8 @@ class BoardVoteApp
     {
         $nVotes = $this->oApp->kfdb->Query1("SELECT count(*) FROM SEEDMetaTable_StringBucket WHERE _status=0 AND ns='{$this->ns}' AND k LIKE 'bVoted%'");
 
-        $s = "<h3>This page will not be public in a real election</h3>
-              <p>You don't have to login to see this page right now, but if this were a real election this page would be hidden from public view</p>
+        $s = "<h3>This section will not be public in a real election</h3>
+              <p>If this were a real election this section would be hidden from public view</p>
               <p>&nbsp;</p>
               <h3>Results</h3>
               <p>{$nVotes} members have voted so far</p>
