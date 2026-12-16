@@ -18,7 +18,7 @@ class Store2App_Adoption
         $sPriorityList = "<h4>Our Current Priority Varieties</h4>";
         $raList = [50=>'',100=>'',150=>'',200=>'',250=>''];
         $raPriorityOpts = ['-- Choose a Priority Variety --'=>0];
-        $raPrioritiesFromSheet = $this->adoption_priorities();
+        list($raPrioritiesFromSheet,$nCvAdoptedFull,$nCvAdoptedPartial) = $this->adoption_priorities();
         foreach([50,100,150,200,250] as $nNeeded) {
             foreach($raPrioritiesFromSheet[$nNeeded] as $raP) {
                 $raList[$nNeeded] .= "<p style='font-weight:bold'>{$raP['name']}</p><p style='padding-left:2em'>{$raP['desc']}</p>";
@@ -49,8 +49,8 @@ class Store2App_Adoption
                    <p>Can you help Seeds of Diversity&rsquo;s Canadian Seed Library reach a major milestone in seed conservation?</p>
                    <div style='margin:2em 0 2em 5em'>
                        <p style='font-size: large; font-weight: bold;'>
-                           675 varieties fully adopted<br />
-                           75 varieties partly adopted</p>
+                           {$nCvAdoptedFull} varieties fully adopted<br />
+                           {$nCvAdoptedPartial} varieties partly adopted</p>
                        <p style='font-size: large; font-weight: bold; padding-left: 5em;'>Help us get to 1000 varieties!</p>
                    </div>
                    <p>Thanks to donations raised over the past two decades, we&rsquo;ve been able to securely and permanently
@@ -212,10 +212,13 @@ You can find out more about our Seed Library, and our Adopt-a-Seed program at se
     private function adoption_priorities()
     {
         $raPriorities = [50=>[],100=>[],150=>[],200=>[],250=>[]];   // keys are the amounts needed
+        $nCvAdoptedFull = $nCvAdoptedPartial = 0;
 
         // get the list of kPcv in the priorities tab of the Adoptions Priorities spreadsheet
         $rQ = (new QServerSLAdoption($this->oStore->oApp))->Cmd('sladopt.readfromsheet', []);
-        $raP = $rQ['bOk'] ? $rQ['raOut'] : [];
+        $raP = $rQ['bOk'] ? $rQ['raOut']['raPriority'] : [];
+        $nCvAdoptedFull    = $rQ['bOk'] ? $rQ['raOut']['raStats']['nCvFull'] : [];
+        $nCvAdoptedPartial = $rQ['bOk'] ? $rQ['raOut']['raStats']['nCvPartial'] : [];
 
         // Add to priorities list if there is no order that references it, and fAdoption is 0
 // should exclude cancelled orders, and only apply to recent orders
@@ -246,7 +249,7 @@ You can find out more about our Seed Library, and our Adopt-a-Seed program at se
             if($rQ['raOut']['fAdoption'] ==  0.0)  $raPriorities[250][] = $raCV;
         }
 
-        return($raPriorities);
+        return([$raPriorities,$nCvAdoptedFull,$nCvAdoptedPartial]);
     }
 
 

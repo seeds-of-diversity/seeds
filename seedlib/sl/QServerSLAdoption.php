@@ -49,7 +49,9 @@ class QServerSLAdoption extends SEEDQ
     private function readPriorityReservedSheet()
     {
         $rQ = $this->GetEmptyRQ();
-        $rQ['raOut'] = SEEDCore_ParseRangeStrToRA($this->oBucket->GetStr($this->sBucketNS, $this->sBucketK));
+        $rQ['raOut']['raStats']['nCvFull']    = $this->oSLDB->GetCountAdoptions(['bFull'=>true]);
+        $rQ['raOut']['raStats']['nCvPartial'] = $this->oSLDB->GetCountAdoptions(['bPartial'=>true]);
+        $rQ['raOut']['raPriority'] = SEEDCore_ParseRangeStrToRA($this->oBucket->GetStr($this->sBucketNS, $this->sBucketK));
         $rQ['bOk'] = true;
 
         return($rQ);

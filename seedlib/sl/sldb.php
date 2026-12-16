@@ -278,9 +278,11 @@ class SLDBBase extends Keyframe_NamedRelations
 {
     protected $tDef = array();      // table defs for building kfreldefs. Derived classes just add more.
     protected $dbname;
+    protected $oApp;
 
     function __construct( SEEDAppSessionAccount $oApp, $raConfig = array() )
     {
+        $this->oApp = $oApp;
         $this->dbname = @$raConfig['dbname'] ?: $oApp->GetDBName('seeds1');
         $logdir = @$raConfig['logdir'] ?: $oApp->logdir;
         parent::__construct( $oApp->kfdb, $oApp->sess->GetUID(), $logdir );
@@ -408,6 +410,27 @@ class SLDBCollection extends SLDBRosetta
 
         return([$iLot,$kColl]);
     }
+
+    /**
+     * @return the number of adoptions that meet criteria
+     */
+    function GetCountAdoptions( array $raParms ) : int
+    {
+        if( @$raParms['bFull'] )     $sCondTotal = "HAVING SUM(amount)>=250";
+        else
+        if( @$raParms['bPartial'] )  $sCondTotal = "HAVING SUM(amount)<250";
+        else                         $sCondTotal = "";
+
+        return($this->oApp->kfdb->Query1(
+            "WITH Totals AS (SELECT fk_sl_pcv,SUM(amount) as totalValue
+                             FROM {$this->oApp->DBName('seeds1')}.sl_adoption
+                             WHERE _status=0 GROUP BY fk_sl_pcv {$sCondTotal})
+             SELECT count(*) as nCount FROM Totals"
+        ));
+    }
+
+
+
 
     protected function initKfrel( KeyframeDatabase $kfdb, $uid, $logdir )
     {
