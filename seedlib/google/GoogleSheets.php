@@ -325,17 +325,23 @@ class SEEDGoogleSheets_NamedColumns extends SEEDGoogleSheets
      * @param String $nameSheet - name of the sheet to read
      * @param int    $row - row number to write
      * @param array  [colname => value, colname => value, ...]
+     * @param bool   $bForceOverwrite - false:only write if different than cache
      */
-    function WriteCellsWithNamedColumns( string $nameSheet, int $row, array $raCells )
+// should row be origin-2 the same as GetColumnByName() etc
+    function WriteCellsWithNamedColumns( string $nameSheet, int $row, array $raCells, bool $bForceOverwrite = false )
     {
         $raColNames = $this->GetColumnNames($nameSheet);
         foreach( $raCells as $colname => $v ) {
-            // Get the index number of the named col, convert to A1 notation
+            // if v == cached value, don't overwrite
+            if( !$bForceOverwrite && $this->raRowsData[$row-2][$colname] == $v ) continue; // var_dump("$v unchanged");
+
 //TODO: a smarter implementation could combine adjacent cells
-            if( ($i = array_search($colname, $raColNames)) === false ) continue;
-            $range = self::NumberToColumnLetter($i+1).$row;
+
+            // Get the index number of the named col, convert to A1 notation
+            if( ($iCol = array_search($colname, $raColNames)) === false ) continue;
+            $range = self::NumberToColumnLetter($iCol+1).$row;
             $this->WriteValues( $nameSheet.'!'.$range, [[$v]] );   // value in 2D array
-//var_dump("Writing $v to $range");
+//var_dump("Writing $v to {$nameSheet}!{$range}");
         }
     }
 
