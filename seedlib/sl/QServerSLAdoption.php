@@ -88,8 +88,8 @@ class QServerSLAdoption extends SEEDQ
             $raG2[] = $ra;
         }
         for($i=0; $i < count($raG2); ++$i) {
-            $row = ['name'=>$raG2[$i]['name'], 'adoption'=>$raG2[$i]['adoption']];
-            $oGoogleSheet->WriteCellsWithNamedColumns('priority', $i+2, $row);
+            $raRowData = ['name'=>$raG2[$i]['name'], 'adoption'=>$raG2[$i]['adoption']];
+            $oGoogleSheet->WriteCellsWithNamedColumns('priority', $i, $raRowData);
         }
 
         $rQ['bOk'] = true;
@@ -98,7 +98,7 @@ class QServerSLAdoption extends SEEDQ
         return($rQ);
     }
 
-    private function getGoogleSheet(string $idSpreadsheet)
+    private function getGoogleSheet(string $idSpreadsheet) : array
     {
         $oGoogleSheet = null;
         $sErr = "";

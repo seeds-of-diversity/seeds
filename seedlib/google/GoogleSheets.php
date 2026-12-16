@@ -323,24 +323,23 @@ class SEEDGoogleSheets_NamedColumns extends SEEDGoogleSheets
      * Write values to specific named cells in a given row.
      *
      * @param String $nameSheet - name of the sheet to read
-     * @param int    $row - row number to write
+     * @param int    $row - origin-0 row number to write
      * @param array  [colname => value, colname => value, ...]
      * @param bool   $bForceOverwrite - false:only write if different than cache
      */
-// should row be origin-2 the same as GetColumnByName() etc
-    function WriteCellsWithNamedColumns( string $nameSheet, int $row, array $raCells, bool $bForceOverwrite = false )
+    function WriteCellsWithNamedColumns( string $nameSheet, int $iRow, array $raCells, bool $bForceOverwrite = false )
     {
         $raColNames = $this->GetColumnNames($nameSheet);
         foreach( $raCells as $colname => $v ) {
             // if v == cached value, don't overwrite
-            if( !$bForceOverwrite && $this->raRowsData[$row-2][$colname] == $v ) continue; // var_dump("$v unchanged");
+            if( !$bForceOverwrite && $this->raRowsData[$iRow][$colname] === $v ) continue; // var_dump("$v unchanged");
 
 //TODO: a smarter implementation could combine adjacent cells
 
             // Get the index number of the named col, convert to A1 notation
             if( ($iCol = array_search($colname, $raColNames)) === false ) continue;
-            $range = self::NumberToColumnLetter($iCol+1).$row;
-            $this->WriteValues( $nameSheet.'!'.$range, [[$v]] );   // value in 2D array
+            $range = self::NumberToColumnLetter($iCol+1).($iRow+2); // iRow is origin-0 : first row is 2
+            $this->WriteValues( $nameSheet.'!'.$range, [[$v]] );    // value in 2D array
 //var_dump("Writing $v to {$nameSheet}!{$range}");
         }
     }
@@ -435,7 +434,7 @@ class SEEDGoogleSheets_SyncSheetAndDb
         //var_dump($raColumns,$raRows);
         //var_dump($mapCols);
 
-        $iRow = 2;
+        $iRow = 0;
         foreach( $raRows as $raRow ) {
             $kSync = intval(@$raRow['sync_key']);
 
