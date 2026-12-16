@@ -21,7 +21,11 @@ class Store2App_Adoption
         list($raPrioritiesFromSheet,$nCvAdoptedFull,$nCvAdoptedPartial) = $this->adoption_priorities();
         foreach([50,100,150,200,250] as $nNeeded) {
             foreach($raPrioritiesFromSheet[$nNeeded] as $raP) {
-                $raList[$nNeeded] .= "<p style='font-weight:bold'>{$raP['name']}</p><p style='padding-left:2em'>{$raP['desc']}</p>";
+                $raList[$nNeeded] .= "<div class='priority-variety'>
+                                          <p class='priority-variety-name priority-variety-name-unopened' style='font-weight:bold'>{$raP['name']} </p>
+                                          <p class='priority-variety-desc' style='padding-left:2em;display:none'>{$raP['desc']}</p>
+                                      </div>";
+
                 $raPriorityOpts[$raP['name']] = $raP['kPcv'];
             }
         }
@@ -205,6 +209,31 @@ You can find out more about our Seed Library, and our Adopt-a-Seed program at se
              </div></div>";
 
              //."<div class='mbro_infobox'>Gift donors will be sent a card in the recipient's name, describing the adopted variety. Please make your donation by Dec 14 for holiday delivery.</div>"
+
+
+        $s .= "<script>
+               jQuery(document).ready(function($) {
+                   // when a name is clicked, remove the caret and show the variety description
+                   $('.priority-variety').on('click', function() {
+                       jQuery(this).find('.priority-variety-name').removeClass('priority-variety-name-unopened');
+                       jQuery(this).find('.priority-variety-desc').show();
+                   });
+               });
+               </script>
+
+               <!-- draw a downward caret after every name that is unopened -->
+               <style>
+               .priority-variety-name-unopened::after {
+                   content: '';
+                   display: inline-block;
+                   margin-left: 6px;
+                   vertical-align: middle;
+                   border-left: 5px solid transparent;
+                   border-right: 5px solid transparent;
+                   border-top: 5px solid currentColor;
+               }
+               </style>
+              ";
 
         return($s);
     }
