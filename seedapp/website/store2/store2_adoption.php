@@ -21,7 +21,7 @@ class Store2App_Adoption
         list($raPrioritiesFromSheet,$nCvAdoptedFull,$nCvAdoptedPartial) = $this->adoption_priorities();
         foreach([50,100,150,200,250] as $nNeeded) {
             foreach($raPrioritiesFromSheet[$nNeeded] as $raP) {
-                $raList[$nNeeded] .= "<div class='priority-variety'>
+                $raList[$nNeeded] .= "<div class='priority-variety' style='margin:5px'>
                                           <div class='priority-variety-name priority-variety-name-unopened' style='font-weight:bold'>{$raP['name']} </div>
                                           <div class='priority-variety-desc' style='padding-left:2em;display:none'>{$raP['desc']}</div>
                                       </div>";
