@@ -22,8 +22,8 @@ class Store2App_Adoption
         foreach([50,100,150,200,250] as $nNeeded) {
             foreach($raPrioritiesFromSheet[$nNeeded] as $raP) {
                 $raList[$nNeeded] .= "<div class='priority-variety'>
-                                          <p class='priority-variety-name priority-variety-name-unopened' style='font-weight:bold'>{$raP['name']} </p>
-                                          <p class='priority-variety-desc' style='padding-left:2em;display:none'>{$raP['desc']}</p>
+                                          <div class='priority-variety-name priority-variety-name-unopened' style='font-weight:bold'>{$raP['name']} </div>
+                                          <div class='priority-variety-desc' style='padding-left:2em;display:none'>{$raP['desc']}</div>
                                       </div>";
 
                 $raPriorityOpts[$raP['name']] = $raP['kPcv'];
@@ -33,12 +33,12 @@ class Store2App_Adoption
             if($raList[$nNeeded]) {
                 if( $nNeeded==250 )
                     $sPriorityList .= "<div style=''>
-                                         <p style='font-weight:bold'>Not yet adopted: up to \${$nNeeded} needed</p>
+                                         <div style='font-weight:bold'>Not yet adopted: up to \${$nNeeded} needed</div>
                                          <div style='margin-left:2em;margin-bottom:2em;padding-left:1em;border:1px solid #aaa;border-radius:5px'>{$raList[$nNeeded]}</div>
                                        </div>";
                 else
                     $sPriorityList .= "<div style=''>
-                                         <p style='font-weight:bold'>Partially adopted: up to \${$nNeeded} more needed</p>
+                                         <div style='font-weight:bold'>Partially adopted: up to \${$nNeeded} more needed</div>
                                          <div style='margin-left:2em;margin-bottom:2em;padding-left:1em;border:1px solid #aaa;border-radius:5px'>{$raList[$nNeeded]}</div>
                                        </div>";
             }
