@@ -6,12 +6,16 @@ include_once(SEEDLIB."sl/QServerRosetta.php");
 
 class QServerSLAdoption extends SEEDQ
 {
-    private $oSLDB;
+    private $oSLDB, $oBucket;
+    private $idSheet = "1gtHPJc8j7qZcGpGG62Njf6jhUL0NTjMnZK6FJUBnL9E";  // the adoptions priority sheet
+    private $sBucketNS = "sladopt.readfromsheet";
+    private $sBucketK  = "raKPcvPriorityCache";
 
     function __construct( SEEDAppSessionAccount $oApp, $raConfig = [] )
     {
         parent::__construct( $oApp, $raConfig );
         $this->oSLDB = new SLDBCollection($oApp, []);
+        $this->oBucket = new SEEDMetaTable_StringBucket($this->oApp->kfdb);
     }
 
     function Cmd( $cmd, $parms )
@@ -22,14 +26,16 @@ class QServerSLAdoption extends SEEDQ
         if( !$bAccess ) goto done;
 
         switch( strtolower($cmd) ) {
-            // read the adoptions priority and reserved varieties google sheet, and update the names and adoption columns
-            // note cmd with no hyphen is publicly readable (necessary because the Store has to read this
+            // Read the adoptions priority and reserved varieties google sheet.
+            //   - to save google bandwidth this only reads from StringBucket. The updatesheet command reads the sheet and caches to StringBucket.
+            // Note cmd with no hyphen is publicly readable (necessary because the Store has to read this.
             case 'sladopt.readfromsheet':
                 $rQ = $this->readPriorityReservedSheet();
                 $rQ['bHandled'] = true;
                 break;
 
-            // read the adoptions priority and reserved varieties google sheet, and update the names and adoption columns
+            // Read the adoptions priority and reserved varieties google sheet, and update the names and adoption columns.
+            // Priority varieties are cached in StringBucket for faster readfromsheet
             case 'sladopt--updatesheet':
                 $rQ = $this->updatePriorityReservedSheet();
                 $rQ['bHandled'] = true;
@@ -43,21 +49,9 @@ class QServerSLAdoption extends SEEDQ
     private function readPriorityReservedSheet()
     {
         $rQ = $this->GetEmptyRQ();
-
-        $oQRosetta = new QServerRosetta($this->oApp);
-
-        // Get the kPcv numbers
-        list($oGoogleSheet,$sErr) = $this->getGoogleSheet("1gtHPJc8j7qZcGpGG62Njf6jhUL0NTjMnZK6FJUBnL9E");
-        if( !$oGoogleSheet ) {
-            $rQ['sErr'] = $sErr;
-            goto done;
-        }
-        $raG = $oGoogleSheet->GetRowsWithNamedColumns('priority');
-
-        $rQ['raOut'] = array_column($raG,'cv');
+        $rQ['raOut'] = SEEDCore_ParseRangeStrToRA($this->oBucket->GetStr($this->sBucketNS, $this->sBucketK));
         $rQ['bOk'] = true;
 
-        done:
         return($rQ);
     }
 
@@ -68,15 +62,23 @@ class QServerSLAdoption extends SEEDQ
         $oQRosetta = new QServerRosetta($this->oApp);
 
         // Get the kPcv numbers
-        list($oGoogleSheet,$sErr) = $this->getGoogleSheet("1gtHPJc8j7qZcGpGG62Njf6jhUL0NTjMnZK6FJUBnL9E");
+        list($oGoogleSheet,$sErr) = $this->getGoogleSheet($this->idSheet);
         if( !$oGoogleSheet ) {
             $rQ['sErr'] = $sErr;
             goto done;
         }
         $raG = $oGoogleSheet->GetRowsWithNamedColumns('priority');
+        $raKPcv = array_column($raG,'cv');
+
+        // Cache kPcv numbers in StringBucket for fast readfromsheet
+        // N.B. this changes the order of the varieties in the list
+        $this->oBucket->PutStr($this->sBucketNS,$this->sBucketK, SEEDCore_MakeRangeStr($raKPcv,false));
+
+        // Write names and adoption amounts to sheet (only for human readability)
+        // raKPcv is in sheet list order so write values back in that order
         $raG2 = [];
-        foreach($raG as $ra) {
-            if(($kPcv = intval($ra['cv'])) && ($rQRosetta = $oQRosetta->Cmd('rosetta-cultivarinfo', ['kPcv'=>$kPcv, 'mode'=>'all']))) {
+        foreach($raKPcv as $kPcv) {
+            if(($kPcv = intval($kPcv)) && ($rQRosetta = $oQRosetta->Cmd('rosetta-cultivarinfo', ['kPcv'=>$kPcv, 'mode'=>'all']))) {
                 $ra['name'] = "{$rQRosetta['raOut']['PxS']['S_psp']} : {$rQRosetta['raOut']['PxS']['P_name']}";
                 $ra['adoption'] = floatval($rQRosetta['raOut']['fAdoption']);
             } else {
