@@ -200,7 +200,7 @@ class SEEDXlsWrite
         // Initialize the spreadsheet with the right number of sheets (one is created by default)
         $this->oXls = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
         for( $i = 0; $i < $nSheets-1; ++$i ) {
-            $oXls->createSheet();
+            $this->oXls->createSheet();
         }
 
         // Set document properties
@@ -315,7 +315,7 @@ class _seedxlsbigfile_ChunkReadFilter implements \PhpOffice\PhpSpreadsheet\Reade
         $this->endRow   = $startRow + $chunkSize;
     }
 
-    public function readCell($column, $row, $worksheetName = '') {
+    public function readCell($column, $row, $worksheetName = ''): bool {
         if( $row >= $this->startRow && $row < $this->endRow ) {
             return true;
         }
