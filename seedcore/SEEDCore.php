@@ -704,7 +704,7 @@ function SEEDCore_ParmsRA2URL( $raParms, $bEncode = true )
     $s = "";
     foreach( $raParms as $k => $v ) {
         if( !empty($s) )  $s .= "&";
-        if( $bEncode ) $v = urlencode($v);
+        if( $bEncode ) $v = urlencode($v??"");
         $s .= $k."=".$v;
     }
     return( $s );
