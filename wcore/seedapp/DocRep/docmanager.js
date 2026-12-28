@@ -269,7 +269,7 @@ class myDocRepCtrlView_Preview
                 if( rQ.bOk ) {
                     s = myDocRepCtrlView_Edit.DrawEditor(this.kCurrDoc, rQ.sOut); // create textarea 
                     $(`#drCtrlview-preview-body`).append(s);
-                    myDocRepCtrlView_Edit.InitEditor(this.oCtrlView); // attarch CKEditor to textarea 
+                    myDocRepCtrlView_Edit.InitEditor(this.oCtrlView); // attach wysiwyg editor to textarea 
                 }
                 break;
         }
@@ -297,17 +297,29 @@ class myDocRepCtrlView_Edit
 
     static InitEditor( oCtrlView )
     /******************
-        Attach the CKEditor to the <textarea>
+        Attach the wysiwyg editor to the <textarea>
      */
     {
         this.oCtrlView = oCtrlView;
-        
+/*        
     	CKEDITOR.replace( 'drEdit_text', {
             allowedContent: true                // allow any content (mainly to allow style attributes which are stripped by default)
 			//customConfig: '/seeds/wcore/seedapp/DocRep/ckeditor_config.js'
 		} );
 		
 		this.CKEditorInstance = CKEDITOR.instances.drEdit_text;
+*/
+        // delete any previous instance when moving to a different document using the document tree in Edit mode
+        tinymce.remove('textarea#drEdit_text');
+        
+        tinymce.init({ 
+            selector: 'textarea#drEdit_text',
+            toolbar1: 'cut copy paste pastetext | undo redo | link unlink | numlist bullist | image table hr charmap | fullscreen',
+            toolbar2: 'bold italic underline | removeformat | outdent indent align | styles fontfamily fontsize | code | help',
+            plugins: 'charmap code fullscreen help image link lists media searchreplace table visualblocks',
+            license_key: 'gpl',
+            promotion: false
+        });		
 	}
 
     static DrawEditor( kCurrDoc, sContent )
@@ -320,8 +332,8 @@ class myDocRepCtrlView_Edit
                  <input type='submit' value='Save'/> <input type='checkbox' id='dr_Edit_newversion' value='1'/> Save New Version
                  </form>`;
         return( s );
-    }    
-    
+    }
+
     static SaveHandler( e )
     /**********************
         Event handler for editor Save
@@ -329,7 +341,8 @@ class myDocRepCtrlView_Edit
     {
         e.preventDefault();
         //this.CKEditorInstance.updateSourceElement();
-        let text = this.CKEditorInstance.getData();
+      //let text = this.CKEditorInstance.getData();
+        let text = tinymce.activeEditor.getContent();
 
         let kDoc = $('#drEdit_kDoc').val();
         if( kDoc ) {

@@ -35,7 +35,8 @@ class DocManagerUI_Documents
                  SEEDW_URL."seedapp/DocRep/docmanager.js",          // custom application (runs code defined in above files so include after)
                  SEEDW_URL."seedapp/DocRep/myDocRep/myDocRepCtrlView_Rename.js",
                  SEEDW_URL."seedapp/DocRep/myDocRep/myDocRepCtrlView_Add.js",
-                 "https://cdn.ckeditor.com/4.17.1/standard/ckeditor.js"
+                 //"https://cdn.ckeditor.com/4.17.1/standard/ckeditor.js",
+                 SEEDROOT."vendor/tinymce/tinymce/tinymce.min.js"
         ] );
     }
 
