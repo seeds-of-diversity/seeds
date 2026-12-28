@@ -64,7 +64,7 @@ function CurrKMail()  { return( $this->kMail ); }
             }
         }
 
-        if( $cmd == 'Approve' ) {
+        if( $cmd == 'Stage' ) {
             if( $this->kMail ) {
                 $oM = new SEEDMailMessage( $this->oMailCore, $this->kMail );
                 $oM->StageMail();
@@ -95,6 +95,7 @@ function CurrKMail()  { return( $this->kMail ); }
         $s = "<style>
               .maillist-item { cursor:pointer; border:1px solid #888; padding:10px; background-color:#eee }
               .maillist-item-selected { font-weight:bold;background-color:#bde }
+              .maillist-tolist { display:inline-block;background-color:white;border:1px solid #aaa;overflow-y:scroll;height:3em;font-weight:normal }
               </style>
               ";
 
@@ -111,39 +112,32 @@ function CurrKMail()  { return( $this->kMail ); }
             $oMessage = new SEEDMailMessage( $this->oMailCore, $ra['_key'] );
             $raEmailsStaged = $oMessage->GetRAStagedRecipients( 'READY' );
             $raEmailsUnstaged = $oMessage->GetRAUnstagedRecipients();
+            $nEmailsStaged = count($raEmailsStaged);
+            $nEmailsUnstaged = count($raEmailsUnstaged);
 
             // create the To: string
-            $sTo = "";
-            if( $ra['eStatus']<>'NEW' ) {
-                $sTo = "<div class='row'>"
-                      ."<div class='col-md-1'>To:</div>"
-                      ."<div class='col-md-4'>"
-                          .($c = count($raEmailsUnstaged))." unstaged "
-                          .($c ? ("<div style='display:inline-block;background-color:white;border:1px solid #aaa;overflow-y:scroll;height:3em;font-weight:normal'>"
-                                 .implode("<br/>",$raEmailsUnstaged)."</div>")
-                               : "")
-
-                      ."</div>"
-                      ."<div class='col-md-4'>"
-                          .($c = count($raEmailsStaged))." staged "
-                          .($c ? ("<div style='display:inline-block;background-color:white;border:1px solid #aaa;overflow-y:scroll;height:3em;font-weight:normal'>"
-                                 .implode("<br/>",$raEmailsStaged)."</div> ")
-                               : "")
-                      ."</div></div>";
-            }
+            $sTo = "<div class='row'>
+                    <div class='col-md-1'>To:</div>
+                    <div class='col-md-4'>
+                        {$nEmailsUnstaged} unstaged "
+                       .($nEmailsUnstaged ? ("<div class='maillist-tolist'>".implode("<br/>",$raEmailsUnstaged)."</div>") : "")
+                  ."</div>
+                    <div class='col-md-4'>
+                        {$nEmailsStaged} staged "
+                       .($nEmailsStaged ? ("<div class='maillist-tolist'>".implode("<br/>",$raEmailsStaged)."</div> ") : "")
+                  ."</div></div>";
 
             $sLeft = "{$ra['_key']}<br/>{$ra['eStatus']}<br/>".substr($ra['_created'],0,10);
             $sMiddle = ($ra['sName'] ? "<u>{$ra['sName']}</u><br/>" : "")
-                      ."Subject: <strong>{$ra['sSubject']}</strong><br/>"
-                      ."From: {$ra['sFrom']}<br/>"
-                      .$sTo
-                      ."Doc: {$ra['sBody']}<br/>"
-                      ;
+                      ."Subject: <strong>{$ra['sSubject']}</strong><br/>
+                        From: {$ra['sFrom']}<br/>
+                        {$sTo}
+                        Doc: {$ra['sBody']}<br/>";
             $sRight = ($bSticky ? "STICKY<br/>" : "")
-                     .(($ra['eStatus']=='NEW' || $bSticky)
+                     .($nEmailsUnstaged //($ra['eStatus']=='NEW' || $bSticky)
                         ? ("<form action='' method='post'>
-                            <input type='hidden' name='cmd' value='Approve'/>
-                            <input type='submit' value='Approve'".($bCurr?"":"disabled")."/></form>")
+                            <input type='hidden' name='cmd' value='Stage'/>
+                            <input type='submit' value='Stage'".($bCurr?"":"disabled")."/></form>")
                         : "");
             $s .= "<div class='maillist-item $sClass'
                         onclick='location.replace(\"{$this->oApp->PathToSelf()}?kMail={$ra['_key']}\");'>"
@@ -184,7 +178,7 @@ function CurrKMail()  { return( $this->kMail ); }
                    ."<tr><td style='width:50%'>From: <br/> [[Text:sFrom|width:95%]]</td><td>Bcc (comma separated): <br/> [[Text:sBcc|width:95%]]</td></tr>"
                    ."<tr><td colspan='2'>Subject: <br/> [[Text:sSubject | width:100%]]</td></tr>"
                    ."<tr><td style='width:50%'><br/><input type='submit' value='Save'/></td><td>&nbsp;</td></tr>"
-                   ."<tr><td colspan='2'>Email addresses / member numbers: <br/> [[TextArea:sAddresses | width:100% nRows:20]]</td></tr>"
+                   ."<tr><td colspan='2'>Unstaged email addresses / member numbers: <br/> [[TextArea:sAddresses | width:100% nRows:20]]</td></tr>"
               )
              ."</form></div>";
 
