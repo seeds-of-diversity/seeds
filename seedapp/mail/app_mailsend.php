@@ -2,7 +2,7 @@
 
 /* mailsend.php
  *
- * Copyright 2010-2023 Seeds of Diversity Canada
+ * Copyright 2010-2026 Seeds of Diversity Canada
  *
  * Send email staged by mailsetup.
  *
@@ -78,6 +78,7 @@ $sBody .= $sTest;
 
 $sBody = $oApp->oC->DrawConsole($sBody);
 
+// SEEDMail content is utf-8; SendOne should be giving return messages in utf-8
 echo Console02Static::HTMLPage( $sBody,
                                 //($bSendMail ? "<meta http-equiv='refresh' CONTENT='20; URL=https://seeds.ca/office/mbr/mbr_mailsend.php'>" : ""),
                                 (!SEED_isCLI && $bSendMail ? "<meta http-equiv='refresh' content='$nDelay'>" : ""),

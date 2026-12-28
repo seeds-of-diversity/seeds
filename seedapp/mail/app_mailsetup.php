@@ -2,7 +2,7 @@
 
 /* mailsetup.php
  *
- * Copyright 2010-2024 Seeds of Diversity Canada
+ * Copyright 2010-2026 Seeds of Diversity Canada
  *
  * Prepare mail to be sent to members / donors / subscribers.
  * Use app_mailsend.php to send the mail.
@@ -220,5 +220,5 @@ $oCTS = new MyConsole02TabSet( $oApp, $oMailUI );
 
 $s = $oApp->oC->DrawConsole( $s, ['oTabSet'=>$oCTS] );
 
-
-echo Console02Static::HTMLPage( SEEDCore_utf8_encode($s), "", 'EN', array( 'consoleSkin'=>'green') );   // sCharset defaults to utf8
+// DocRep2 and SEEDMail have utf-8 content
+echo Console02Static::HTMLPage( $s, "", 'EN', array( 'consoleSkin'=>'green') );
