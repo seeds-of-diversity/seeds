@@ -375,7 +375,7 @@ $raVars['lang'] = $this->oCore->oApp->lang;
         // if ExpandMessage failed, don't send the message (sBody probably blank) - SEEDMail should have logged the problem (e.g. DocRep doc not found)
         if( $ok ) {
 // either here or in SEEDEmail put <html><body> </body></html> around the message if it doesn't already have that
-            $ok = SEEDEmailSend( $sFrom, $sTo, $sSubject, "", $sBody, ['bcc'=>$raBcc] );
+            $ok = SEEDEmailSend( $sFrom, $sTo, $sSubject, "", $sBody, ['bcc'=>$raBcc,'bInputNotUTF8'=>false] );
             $sOut .= SEEDCore_HSC("Sent to $sTo : ".($ok ? "successful" : "failed"));   // HSC makes <email> show correctly in html instead of rendering like an html tag
         }
 
