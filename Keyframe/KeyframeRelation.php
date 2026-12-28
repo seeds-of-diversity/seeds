@@ -809,7 +809,7 @@ private $raColAlias = [];        // store all field names for reference ( array 
     /*****************************************
         Strings fed into makeSelect, such as the arbitrary $cond, can contain tagged substrings to be validated, converted, or escaped.
 
-        {{e|foo}}       escaped using kfdb->EscapeString("foo")
+        {{e|foo}}       escaped using kfdb->EscStr("foo")
 
         These are safe ways to use user-inputted col/alias names without sql injection. e.g. a search control might refer to a column by name
         {{c|foo}}       required to be an existing column named foo. Otherwise  an error is logged and function returns blank string.

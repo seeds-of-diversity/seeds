@@ -38,7 +38,7 @@ extends SEEDMailDB
         if( is_numeric($keyOrName) ) {
             $kfr = $keyOrName ? $this->oDB->GetKFR('M',$keyOrName) : $this->oDB->KFRel('M')->CreateRecord();
         } else {
-            $kfr = $this->oDB->GetKFRCond('M',"sName='{$this->oApp->kfdb->EscapeString($keyOrName)}'")
+            $kfr = $this->oDB->GetKFRCond('M',"sName='{$this->oApp->kfdb->EscStr($keyOrName)}'")
                          ?: $this->oDB->KFRel('M')->CreateRecord();
         }
         return( $kfr );

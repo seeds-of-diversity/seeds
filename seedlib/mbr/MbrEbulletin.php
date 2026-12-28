@@ -31,7 +31,7 @@ class MbrEbulletin
 
     function GetSubscriber( $email )
     {
-        return( $this->oDB->GetRecordValsCond( 'B', "email='{$this->oApp->kfdb->EscapeString($email)}'") );
+        return( $this->oDB->GetRecordValsCond( 'B', "email='{$this->oApp->kfdb->EscStr($email)}'") );
     }
 
     function GetSubscriberEmails( $lang )

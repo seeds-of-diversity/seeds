@@ -98,7 +98,7 @@ function CurrKMail()  { return( $this->kMail ); }
               </style>
               ";
 
-        $cond = $eStatus ? "eStatus='{$this->oApp->kfdb->Escape($eStatus)}'" : "";
+        $cond = $eStatus ? "eStatus='{$this->oApp->kfdb->EscStr($eStatus)}'" : "";
         $raM = $this->oDB->GetList( 'M', $cond );
 
         foreach( $raM as $ra ) {

@@ -22,7 +22,7 @@ abstract class KeyframeDB_Connection
 //    function IsConnected() { return( $this->_conn != NULL ); }
 
     // implement per platform
-    
+
     /**
      * Open a connection to the db
      * @param string $dbname Name of the database to connect to
@@ -102,7 +102,7 @@ class KeyframeDB_Connection_MySQLI extends KeyFrameDB_Connection
 
         return( $this->_conn != null );
     }
-    
+
     /**
      * Helper function for executing queries.
      * Handles falling back to mysqli_query if mysqli_execute_query is not supported
@@ -130,7 +130,7 @@ class KeyframeDB_Connection_MySQLI extends KeyFrameDB_Connection
         }
         return mysqli_query( $this->_conn, $sql );
     }
-    
+
     function _execute( string $sql, ?array $params = null ): bool { return( $this->_executeQuery($sql, $params) != 0 ); }   // mysqli_query returns a dbc (SELECT) or true (UPDATE,DELETE,etc) on success, false on error
     function getAffectedRows(): string|int { return( mysqli_affected_rows( $this->_conn ) ); }      // rows SELECTED, INSERTED, UPDATED, or DELETED by preceding command
     function _cursorOpen( string $sql, ?array $params = null ) { return( $this->_executeQuery($sql, $params) ); }
@@ -191,7 +191,7 @@ class KeyframeDatabase {
         $this->debugEnd( !$bOk );
         return( $bOk );
     }
-    
+
     /**
      * Execute an SQL query using prepared statements
      * @param string $sql - SQL to execute
@@ -241,7 +241,7 @@ class KeyframeDatabase {
      * @see KeyframeDatabase::CursorOpen()
      */
     function CursorGetNumRows( $dbc )  { return( $dbc ? $this->oConn->_cursorGetNumRows($dbc) : 0 ); }
-    
+
     /**
      * Close a db cursor
      * @param mysqli_result $dbc - Cursor to close
@@ -278,7 +278,7 @@ class KeyframeDatabase {
         }
         return( $ra );
     }
-    
+
     /**
      * Execute a query using prepared statements, returning the first row of the result set
      * @param string $query - Query to execute
@@ -310,7 +310,7 @@ class KeyframeDatabase {
         $ra = $this->QueryRA( $query );
         return( $ra ? $ra[0] : NULL );
     }
-    
+
     /**
      * Execute a query using prepared statements, returning a single value from the first row
      * Eg: Query1('SELECT p1 FROM table;'); would return the first value of p1
@@ -344,7 +344,7 @@ class KeyframeDatabase {
         }
         return( $ra );
     }
-    
+
     /**
      * Execute a query using prepared statements, returning all the rows in the result set
      * @param string $query - Query to execute
@@ -388,7 +388,7 @@ class KeyframeDatabase {
         }
         return( $ra );
     }
-    
+
     /**
      * Execute a query using prepared statements, returning a single column of the result set.
      * Eg: 'SELECT k FROM tbl;' for a table with 3 rows, would return array( k_of_row1, k_of_row2, k_of_row3 )
@@ -414,7 +414,7 @@ class KeyframeDatabase {
 
     /**
      * Set the debug level.
-     * Possible values are: 
+     * Possible values are:
      * 0 = No debug messages,
      * 1 = Errors only,
      * 2 = Queries and Errors
@@ -437,7 +437,7 @@ class KeyframeDatabase {
          */
         $raOut = array();
 
-        if( ($dbc = $this->CursorOpen("SHOW FIELDS FROM ".$this->EscapeString($table))) ) {
+        if( ($dbc = $this->CursorOpen("SHOW FIELDS FROM ".$this->EscStr($table))) ) {
             while( ($ra = $this->CursorFetch( $dbc )) ) {
                 $raOut[$ra['Field']]['type'] = $ra['Type'];
                 $raOut[$ra['Field']]['null'] = ($ra['Null'] == "YES");
@@ -487,7 +487,7 @@ class KeyframeDatabase {
             if( $dbname && $dbname != $this->GetDB() )  return( false );    // can't use below to test table in a different db
         }
 
-        if( ($dbc = $this->CursorOpen( "SHOW TABLES LIKE '".$this->EscapeString($table)."'" )) ) {
+        if( ($dbc = $this->CursorOpen( "SHOW TABLES LIKE '".$this->EscStr($table)."'" )) ) {
             $bExists = $this->CursorGetNumRows($dbc) == 1;
             $this->CursorClose($dbc);
         }
@@ -499,13 +499,8 @@ class KeyframeDatabase {
      * @param string $s - String to escape
      * @return string - Escaped string
      */
-    function EscapeString( $s )
-    /**************************
-        Escape the given string for use in SQL statements
-     */
-    {
-        return( $this->oConn->_escapeString( $s ) );
-    }
+    function EscStr( string $s )  { return( $this->oConn->_escapeString( $s ) ); }
+
 
     private function debugStart( $sql, ?array $params = null )
     {
