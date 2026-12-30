@@ -309,7 +309,9 @@ class MbrDonationsTab_Admin_CHUpload
             $raOut['status'] = "wrongdate:CanHelps date is {$raOut['date_db']} but db date is {$kfrD->Value('date_received')}";
         }
         else
-        if( ($n1 = $this->getFldFromSheet('lastname', $raD['raOriginal'])) != ($n2 = trim($kfrD->Value('M_lastname')??"")) ) {
+        if( 0 != strcasecmp(($n1 = $this->getFldFromSheet('lastname', $raD['raOriginal'])),     // case insensitive because people type whatever
+                            ($n2 = trim($kfrD->Value('M_lastname')??""))) )
+        {
             $raOut['status'] = "name_mismatch:CanHelps last name is $n1 but db last name is $n2";
         } else {
             $raOut['status'] = 'ok';
